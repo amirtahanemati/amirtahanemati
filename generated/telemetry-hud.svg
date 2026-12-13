@@ -55,7 +55,7 @@
       <circle cx="272" cy="24" r="3.8" fill="#7CFF6B">
         <animate attributeName="opacity" values="0.25;1;0.25" dur="2.3s" repeatCount="indefinite"/>
       </circle>
-      <text x="20" y="76" fill="#F8FAFC" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="36" font-weight="900" letter-spacing="-1">LIVE</text>
+      <text x="20" y="76" fill="#F8FAFC" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="36" font-weight="900" letter-spacing="-1">847</text>
       <path d="M20 92H276" stroke="#FFFFFF" stroke-opacity="0.06"/>
       <text x="20" y="108" fill="#7CFF6B" fill-opacity="0.85" font-family="ui-monospace, Menlo, monospace" font-size="9.5" letter-spacing="1.3">CONTRIBUTIONS</text>
     </g>
@@ -65,7 +65,7 @@
       <circle cx="272" cy="24" r="3.8" fill="#38F8FF">
         <animate attributeName="opacity" values="0.25;1;0.25" dur="2.6s" repeatCount="indefinite"/>
       </circle>
-      <text x="20" y="76" fill="#F8FAFC" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="36" font-weight="900" letter-spacing="-1">LIVE</text>
+      <text x="20" y="76" fill="#F8FAFC" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="36" font-weight="900" letter-spacing="-1">120</text>
       <path d="M20 92H276" stroke="#FFFFFF" stroke-opacity="0.06"/>
       <text x="20" y="108" fill="#38F8FF" fill-opacity="0.85" font-family="ui-monospace, Menlo, monospace" font-size="9.5" letter-spacing="1.3">SHIPPED CODE</text>
     </g>
