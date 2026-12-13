@@ -1,0 +1,20 @@
+<svg width="300" height="64" viewBox="0 0 300 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="300" y2="64" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#111424"/>
+      <stop offset="1" stop-color="#090C16"/>
+    </linearGradient>
+    <linearGradient id="bdr" x1="0" y1="0" x2="300" y2="64" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#38F8FF" stop-opacity="0.32"/>
+      <stop offset="0.5" stop-color="#A855F7" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#7CFF6B" stop-opacity="0.32"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="298" height="62" rx="16" fill="url(#bg)" stroke="url(#bdr)" stroke-width="1.2"/>
+  <circle cx="28" cy="32" r="5" fill="#E2E8F0">
+    <animate attributeName="opacity" values="0.35;1;0.35" dur="2.7s" repeatCount="indefinite"/>
+  </circle>
+  <text x="48" y="27" fill="#64748B" font-family="ui-monospace, Menlo, monospace" font-size="9.5" letter-spacing="1.6">VOICE // CALL</text>
+  <text x="48" y="46" fill="#F8FAFC" font-family="'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700">Phone</text>
+  <text x="276" y="38" text-anchor="end" fill="#E2E8F0" font-family="ui-monospace, Menlo, monospace" font-size="15">↗</text>
+</svg>
