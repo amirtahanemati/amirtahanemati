@@ -1,0 +1,187 @@
+<svg width="1280" height="390" viewBox="0 0 1280 390" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="390" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#060810"/>
+      <stop offset="0.5" stop-color="#0A0E1B"/>
+      <stop offset="1" stop-color="#060710"/>
+    </linearGradient>
+
+    <linearGradient id="aurora" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#38F8FF"/>
+      <stop offset="0.5" stop-color="#A855F7"/>
+      <stop offset="1" stop-color="#7CFF6B"/>
+    </linearGradient>
+
+    <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#111629" stop-opacity="0.92"/>
+      <stop offset="1" stop-color="#090C16" stop-opacity="0.95"/>
+    </linearGradient>
+
+    <radialGradient id="coreGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(640 212) scale(220)">
+      <stop stop-color="#A855F7" stop-opacity="0.28"/>
+      <stop offset="0.55" stop-color="#38F8FF" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#060810" stop-opacity="0"/>
+    </radialGradient>
+
+    <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#FFFFFF" fill-opacity="0.065"/>
+    </pattern>
+
+    <filter id="neon" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <clipPath id="clip">
+      <rect width="1280" height="390" rx="26"/>
+    </clipPath>
+
+    <style>
+      .flow-cyan {
+        stroke-dasharray: 18 160;
+        animation: flow 2.6s linear infinite;
+      }
+      .flow-violet {
+        stroke-dasharray: 22 170;
+        animation: flow 3.1s linear infinite;
+      }
+      .flow-mint {
+        stroke-dasharray: 16 150;
+        animation: flow 2.4s linear infinite;
+      }
+      .flow-in {
+        stroke-dasharray: 24 140;
+        animation: flow 2.2s linear infinite;
+      }
+      @keyframes flow {
+        from { stroke-dashoffset: 192; }
+        to { stroke-dashoffset: 0; }
+      }
+    </style>
+  </defs>
+
+  <g clip-path="url(#clip)">
+    <rect width="1280" height="390" rx="26" fill="url(#bg)"/>
+    <rect width="1280" height="390" fill="url(#dotGrid)"/>
+    <circle cx="640" cy="212" r="220" fill="url(#coreGlow)"/>
+
+    <!-- Top Module Header -->
+    <g>
+      <circle cx="34" cy="34" r="4" fill="#38F8FF" filter="url(#neon)">
+        <animate attributeName="opacity" values="0.3;1;0.3" dur="1.8s" repeatCount="indefinite"/>
+      </circle>
+      <text x="48" y="38" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" letter-spacing="2.3">02 // NEURAL ARCHITECTURE &amp; CRAFT MATRIX</text>
+      <text x="1254" y="38" text-anchor="end" fill="#64748B" font-family="ui-monospace, Menlo, monospace" font-size="10.5" letter-spacing="1.6">DATA FLOW · ACTIVE</text>
+      <path d="M24 54H1256" stroke="#FFFFFF" stroke-opacity="0.07"/>
+    </g>
+
+    <!-- Energy Connection Paths (Static Rails + Animated Data Packets) -->
+    <!-- Left to Center -->
+    <path d="M398 156 C468 156, 488 212, 548 212" stroke="#38F8FF" stroke-opacity="0.18" stroke-width="2" fill="none"/>
+    <path d="M398 156 C468 156, 488 212, 548 212" stroke="#38F8FF" stroke-width="2.6" stroke-linecap="round" fill="none" class="flow-in" filter="url(#neon)"/>
+
+    <path d="M398 268 C468 268, 488 212, 548 212" stroke="#A855F7" stroke-opacity="0.18" stroke-width="2" fill="none"/>
+    <path d="M398 268 C468 268, 488 212, 548 212" stroke="#A855F7" stroke-width="2.6" stroke-linecap="round" fill="none" class="flow-violet" filter="url(#neon)"/>
+
+    <!-- Center to Right Top (Web) -->
+    <path d="M732 212 C796 212, 816 122, 882 122" stroke="#38F8FF" stroke-opacity="0.18" stroke-width="2" fill="none"/>
+    <path d="M732 212 C796 212, 816 122, 882 122" stroke="#38F8FF" stroke-width="2.6" stroke-linecap="round" fill="none" class="flow-cyan" filter="url(#neon)"/>
+
+    <!-- Center to Right Mid (Desktop) -->
+    <path d="M732 212 L882 212" stroke="#A855F7" stroke-opacity="0.18" stroke-width="2" fill="none"/>
+    <path d="M732 212 L882 212" stroke="#A855F7" stroke-width="2.6" stroke-linecap="round" fill="none" class="flow-violet" filter="url(#neon)"/>
+
+    <!-- Center to Right Bottom (Mobile) -->
+    <path d="M732 212 C796 212, 816 302, 882 302" stroke="#7CFF6B" stroke-opacity="0.18" stroke-width="2" fill="none"/>
+    <path d="M732 212 C796 212, 816 302, 882 302" stroke="#7CFF6B" stroke-width="2.6" stroke-linecap="round" fill="none" class="flow-mint" filter="url(#neon)"/>
+
+    <!-- LEFT STACK: Backend & Systems Engine -->
+    <g transform="translate(26 78)">
+      <rect width="372" height="140" rx="20" fill="url(#cardBg)" stroke="#38F8FF" stroke-opacity="0.32" stroke-width="1.2"/>
+      <text x="22" y="30" fill="#38F8FF" font-family="ui-monospace, Menlo, monospace" font-size="10" letter-spacing="1.8">ENGINE // BACKEND CORE</text>
+      <text x="22" y="64" fill="#F8FAFC" font-family="'Segoe UI', Arial, sans-serif" font-size="24" font-weight="800">Python &amp; FastAPI</text>
+      <text x="22" y="88" fill="#94A3B8" font-family="'Segoe UI', Arial, sans-serif" font-size="13">Async APIs, microservices, auth &amp; clean architecture.</text>
+      <!-- Animated load bar -->
+      <rect x="22" y="108" width="328" height="7" rx="3.5" fill="#162038"/>
+      <rect x="22" y="108" width="295" height="7" rx="3.5" fill="url(#aurora)">
+        <animate attributeName="width" values="270;312;285;305;270" dur="5.2s" repeatCount="indefinite"/>
+      </rect>
+      <circle cx="372" cy="78" r="5" fill="#38F8FF" filter="url(#neon)"/>
+    </g>
+
+    <g transform="translate(26 232)">
+      <rect width="372" height="130" rx="20" fill="url(#cardBg)" stroke="#A855F7" stroke-opacity="0.28" stroke-width="1.2"/>
+      <text x="22" y="30" fill="#C084FC" font-family="ui-monospace, Menlo, monospace" font-size="10" letter-spacing="1.8">DATA // INFRASTRUCTURE</text>
+      <text x="22" y="62" fill="#F8FAFC" font-family="'Segoe UI', Arial, sans-serif" font-size="21" font-weight="800">Databases &amp; Automation</text>
+      <text x="22" y="86" fill="#94A3B8" font-family="'Segoe UI', Arial, sans-serif" font-size="13">SQL / NoSQL, Docker, GitHub Actions &amp; CI/CD.</text>
+      <rect x="22" y="102" width="328" height="7" rx="3.5" fill="#1C1530"/>
+      <rect x="22" y="102" width="265" height="7" rx="3.5" fill="#A855F7">
+        <animate attributeName="width" values="240;288;255;276;240" dur="4.6s" repeatCount="indefinite"/>
+      </rect>
+      <circle cx="372" cy="36" r="5" fill="#A855F7" filter="url(#neon)"/>
+    </g>
+
+    <!-- CENTER: Animated Architecture Core Reactor -->
+    <g transform="translate(640 212)">
+      <!-- Outer rotating dashed HUD ring -->
+      <circle r="96" stroke="#38F8FF" stroke-opacity="0.25" stroke-width="1.4" stroke-dasharray="10 8">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="24s" repeatCount="indefinite"/>
+      </circle>
+      <!-- Counter-rotating violet arc ring -->
+      <circle r="80" stroke="#A855F7" stroke-opacity="0.48" stroke-width="2" stroke-dasharray="44 26 14 26">
+        <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="14s" repeatCount="indefinite"/>
+      </circle>
+      <!-- Inner mint pulse ring -->
+      <circle r="62" stroke="#7CFF6B" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="4 8">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="19s" repeatCount="indefinite"/>
+      </circle>
+      <!-- Core Hex -->
+      <polygon points="0,-48 42,-24 42,24 0,48 -42,24 -42,-24" fill="#0B1020" stroke="url(#aurora)" stroke-width="2.2"/>
+      <text x="0" y="-4" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="800" letter-spacing="1.5">SYSTEM</text>
+      <text x="0" y="14" text-anchor="middle" fill="#38F8FF" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="1.8">CORE</text>
+
+      <!-- Orbiting glowing satellites -->
+      <g>
+        <circle cx="96" cy="0" r="4.2" fill="#38F8FF" filter="url(#neon)"/>
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="9s" repeatCount="indefinite"/>
+      </g>
+      <g>
+        <circle cx="-80" cy="0" r="3.8" fill="#7CFF6B" filter="url(#neon)"/>
+        <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="12s" repeatCount="indefinite"/>
+      </g>
+    </g>
+
+    <!-- RIGHT STACK: 3 Output Surfaces -->
+    <!-- Web -->
+    <g transform="translate(882 78)">
+      <rect width="372" height="86" rx="18" fill="url(#cardBg)" stroke="#38F8FF" stroke-opacity="0.28" stroke-width="1.2"/>
+      <circle cx="0" cy="44" r="5" fill="#38F8FF" filter="url(#neon)"/>
+      <text x="22" y="28" fill="#38F8FF" font-family="ui-monospace, Menlo, monospace" font-size="9.5" letter-spacing="1.8">SURFACE 01 // WEB</text>
+      <text x="22" y="54" fill="#F8FAFC" font-family="'Segoe UI', Arial, sans-serif" font-size="18.5" font-weight="800">React · Tailwind · JS</text>
+      <text x="22" y="73" fill="#94A3B8" font-family="'Segoe UI', Arial, sans-serif" font-size="12">High-craft interactive web products.</text>
+    </g>
+
+    <!-- Desktop -->
+    <g transform="translate(882 172)">
+      <rect width="372" height="86" rx="18" fill="url(#cardBg)" stroke="#A855F7" stroke-opacity="0.3" stroke-width="1.2"/>
+      <circle cx="0" cy="40" r="5" fill="#A855F7" filter="url(#neon)"/>
+      <text x="22" y="28" fill="#C084FC" font-family="ui-monospace, Menlo, monospace" font-size="9.5" letter-spacing="1.8">SURFACE 02 // DESKTOP</text>
+      <text x="22" y="54" fill="#F8FAFC" font-family="'Segoe UI', Arial, sans-serif" font-size="18.5" font-weight="800">Electron.js Software</text>
+      <text x="22" y="73" fill="#94A3B8" font-family="'Segoe UI', Arial, sans-serif" font-size="12">Native-feel cross-platform desktop apps.</text>
+    </g>
+
+    <!-- Mobile -->
+    <g transform="translate(882 266)">
+      <rect width="372" height="86" rx="18" fill="url(#cardBg)" stroke="#7CFF6B" stroke-opacity="0.28" stroke-width="1.2"/>
+      <circle cx="0" cy="36" r="5" fill="#7CFF6B" filter="url(#neon)"/>
+      <text x="22" y="28" fill="#7CFF6B" font-family="ui-monospace, Menlo, monospace" font-size="9.5" letter-spacing="1.8">SURFACE 03 // MOBILE &amp; NATIVE</text>
+      <text x="22" y="54" fill="#F8FAFC" font-family="'Segoe UI', Arial, sans-serif" font-size="18.5" font-weight="800">React Native · Flutter · C++</text>
+      <text x="22" y="73" fill="#94A3B8" font-family="'Segoe UI', Arial, sans-serif" font-size="12">Smooth mobile UX &amp; performance modules.</text>
+    </g>
+
+    <rect x="1" y="1" width="1278" height="388" rx="25" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  </g>
+</svg>

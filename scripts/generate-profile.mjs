@@ -80,50 +80,66 @@ function generateTelemetryHud(repos, contribution) {
     : 'SYNCED BY GITHUB ACTIONS'
 
   const metrics = [
-    { label: 'PUBLIC REPOS', value: repos.length, accent: '#38F8FF', sub: 'OWNED &amp; ACTIVE' },
-    { label: 'TOTAL STARS', value: totalStars, accent: '#A855F7', sub: 'COMMUNITY SIGNAL' },
-    { label: '12M ACTIVITY', value: contribution.totalContributions, accent: '#7CFF6B', sub: 'CONTRIBUTIONS' },
-    { label: '12M COMMITS', value: contribution.commits, accent: '#38F8FF', sub: 'SHIPPED CODE' }
+    { label: 'PUBLIC REPOS', value: repos.length, accent: '#38F8FF', sub: 'OWNED &amp; ACTIVE', arc: 120 },
+    { label: 'TOTAL STARS', value: totalStars, accent: '#A855F7', sub: 'COMMUNITY SIGNAL', arc: 105 },
+    { label: '12M ACTIVITY', value: contribution.totalContributions, accent: '#7CFF6B', sub: 'CONTRIBUTIONS', arc: 132 },
+    { label: '12M COMMITS', value: contribution.commits, accent: '#38F8FF', sub: 'SHIPPED CODE', arc: 118 }
   ]
 
   const cells = metrics.map((m, i) => {
     const x = 24 + i * 312
     const valStr = m.value == null ? 'LIVE' : fmt(m.value)
     return `<g transform="translate(${x} 66)">
-      <rect width="296" height="118" rx="18" fill="#0B0F1C" stroke="${m.accent}" stroke-opacity="0.26" stroke-width="1.1"/>
+      <rect width="296" height="132" rx="20" fill="#0B0F1C" stroke="${m.accent}" stroke-opacity="0.28" stroke-width="1.2"/>
       <text x="20" y="28" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="1.6">${m.label}</text>
-      <circle cx="272" cy="24" r="3.8" fill="${m.accent}">
-        <animate attributeName="opacity" values="0.25;1;0.25" dur="${(1.7 + i * 0.3).toFixed(1)}s" repeatCount="indefinite"/>
-      </circle>
-      <text x="20" y="76" fill="#F8FAFC" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="36" font-weight="900" letter-spacing="-1">${valStr}</text>
-      <path d="M20 92H276" stroke="#FFFFFF" stroke-opacity="0.06"/>
-      <text x="20" y="108" fill="${m.accent}" fill-opacity="0.85" font-family="ui-monospace, Menlo, monospace" font-size="9.5" letter-spacing="1.3">${m.sub}</text>
+      <text x="20" y="80" fill="#F8FAFC" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="38" font-weight="900" letter-spacing="-1">${valStr}</text>
+      <path d="M20 98H198" stroke="#FFFFFF" stroke-opacity="0.07"/>
+      <text x="20" y="116" fill="${m.accent}" fill-opacity="0.9" font-family="ui-monospace, Menlo, monospace" font-size="9.5" letter-spacing="1.3">${m.sub}</text>
+
+      <!-- Animated mini circular HUD gauge -->
+      <g transform="translate(246 66)">
+        <circle r="28" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="3.5" fill="none"/>
+        <circle r="28" stroke="${m.accent}" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="${m.arc} 180" fill="none">
+          <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="${(7 + i * 1.4).toFixed(1)}s" repeatCount="indefinite"/>
+        </circle>
+        <circle r="16" stroke="${m.accent}" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="3 5" fill="none">
+          <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="${(5 + i * 0.8).toFixed(1)}s" repeatCount="indefinite"/>
+        </circle>
+        <circle r="3.8" fill="${m.accent}">
+          <animate attributeName="opacity" values="0.3;1;0.3" dur="${(1.6 + i * 0.3).toFixed(1)}s" repeatCount="indefinite"/>
+        </circle>
+      </g>
     </g>`
   }).join('\n    ')
 
-  return `<svg width="1280" height="208" viewBox="0 0 1280 208" fill="none" xmlns="http://www.w3.org/2000/svg">
+  return `<svg width="1280" height="224" viewBox="0 0 1280 224" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="208" gradientUnits="userSpaceOnUse">
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="224" gradientUnits="userSpaceOnUse">
       <stop stop-color="#070910"/>
       <stop offset="0.5" stop-color="#0B0E1A"/>
       <stop offset="1" stop-color="#07080F"/>
     </linearGradient>
     <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
       <stop stop-color="#38F8FF" stop-opacity="0"/>
-      <stop offset="0.5" stop-color="#A855F7" stop-opacity="0.12"/>
+      <stop offset="0.5" stop-color="#A855F7" stop-opacity="0.14"/>
       <stop offset="1" stop-color="#7CFF6B" stop-opacity="0"/>
     </linearGradient>
     <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
       <circle cx="2" cy="2" r="1" fill="#FFFFFF" fill-opacity="0.06"/>
     </pattern>
     <clipPath id="clip">
-      <rect width="1280" height="208" rx="24"/>
+      <rect width="1280" height="224" rx="24"/>
     </clipPath>
   </defs>
 
   <g clip-path="url(#clip)">
-    <rect width="1280" height="208" rx="24" fill="url(#bg)"/>
-    <rect width="1280" height="208" fill="url(#dots)"/>
+    <rect width="1280" height="224" rx="24" fill="url(#bg)"/>
+    <rect width="1280" height="224" fill="url(#dots)"/>
+
+    <!-- Animated subtle live EKG / telemetry wave behind header -->
+    <path d="M360 34 H510 L524 22 L538 46 L552 28 L566 34 H780" stroke="#38F8FF" stroke-opacity="0.35" stroke-width="1.4" fill="none" stroke-dasharray="140 280">
+      <animate attributeName="stroke-dashoffset" from="420" to="0" dur="3.4s" repeatCount="indefinite"/>
+    </path>
 
     <!-- Header bar -->
     <circle cx="34" cy="34" r="4" fill="#A855F7">
@@ -134,10 +150,10 @@ function generateTelemetryHud(repos, contribution) {
 
     ${cells}
 
-    <rect x="-240" y="0" width="200" height="208" fill="url(#sweep)">
-      <animate attributeName="x" values="-240;1360" dur="7.2s" repeatCount="indefinite"/>
+    <rect x="-240" y="0" width="200" height="224" fill="url(#sweep)">
+      <animate attributeName="x" values="-240;1360" dur="6.8s" repeatCount="indefinite"/>
     </rect>
-    <rect x="1" y="1" width="1278" height="206" rx="23" stroke="#FFFFFF" stroke-opacity="0.09"/>
+    <rect x="1" y="1" width="1278" height="222" rx="23" stroke="#FFFFFF" stroke-opacity="0.09"/>
   </g>
 </svg>
 `

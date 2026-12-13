@@ -3,6 +3,10 @@
 </p>
 
 <p align="center">
+  <img src="./assets/craft-matrix.svg" width="100%" alt="Neural Architecture & Craft Matrix" />
+</p>
+
+<p align="center">
   <img src="./generated/telemetry-hud.svg" width="100%" alt="Live GitHub Telemetry HUD" />
 </p>
 
@@ -20,5 +24,5 @@
 </p>
 
 <p align="center">
-  <sub><code>AMIRTAHA.OS</code> · Python · FastAPI · React · Electron.js · Mobile</sub>
+  <sub><code>AMIRTAHA.OS v3.0</code> · Python · FastAPI · React · Electron.js · Mobile</sub>
 </p>
